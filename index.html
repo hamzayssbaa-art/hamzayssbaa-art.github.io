@@ -116,7 +116,7 @@ document.addEventListener("click",e=>{
   const a=e.target.closest("a[data-i]");if(!a||still||e.metaKey||e.ctrlKey||e.shiftKey)return;
   e.preventDefault();const r=(a.querySelector(".d,.dot")||a).getBoundingClientRect(),z=$("zoom");
   z.style.left=(r.left+r.width/2)+"px";z.style.top=(r.top+r.height/2)+"px";z.classList.remove("go");void z.offsetWidth;z.classList.add("go");
-  setTimeout(()=>{location.href=a.href},700);
+  const to=a.getAttribute("href");setTimeout(()=>{location.href=to},700);
 });
 addEventListener("pageshow",()=>$("zoom").classList.remove("go"));
 if(location.hash==="#open")stage.classList.add("open");
