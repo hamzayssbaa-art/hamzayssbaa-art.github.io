@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .open .p{opacity:1;transform:var(--to) scale(1)}
 .p circle.d{fill:var(--ink)}
 .p:hover circle.d,.p:focus-visible circle.d{fill:var(--acc)}
-.p text{fill:var(--ink);font:600 17px "IBM Plex Sans Arabic",sans-serif;text-anchor:middle}
+.p text{fill:var(--ink);font:600 19px "IBM Plex Sans Arabic",sans-serif;text-anchor:middle}
 #core{cursor:pointer}
 #core .halo{animation:breathe 3.6s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.45}}
@@ -54,7 +54,7 @@ li.soon a{pointer-events:none}
 li.soon .dot{background:transparent;border:2px solid var(--mute);box-shadow:none}
 footer{padding:24px max(5vw,16px) max(32px,env(safe-area-inset-bottom));color:var(--mute);font-size:15px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 [dir=ltr] li .go{transform:scaleX(-1)}
-@media(max-width:460px){.p text{font-size:24px}}
+@media(max-width:460px){.p text{font-size:27px}}
 @media (prefers-reduced-motion:reduce){.p,.orbit,#hint,h1{transition:none}#core .halo{animation:none}#zoom{display:none}}
 </style>
 </head>
@@ -62,7 +62,7 @@ footer{padding:24px max(5vw,16px) max(32px,env(safe-area-inset-bottom));color:va
 <div id="stage">
   <button id="lang" type="button" aria-label="English">EN</button>
   <h1 id="title">النقطة</h1>
-  <svg id="sky" viewBox="-310 -300 620 600" role="group" aria-label="النقطة"></svg>
+  <svg id="sky" viewBox="-280 -285 560 570" role="group" aria-label="النقطة"></svg>
   <p id="hint">المس النقطة</p>
 </div>
 <div id="zoom"></div>
@@ -90,7 +90,8 @@ const $=id=>document.getElementById(id),stage=$("stage"),sky=$("sky");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let L="ar";try{const q=new URLSearchParams(location.search).get("lang"),m=localStorage.getItem("hub-lang");L=(q==="en"||q==="ar")?q:(m==="en"||m==="ar")?m:/^ar/i.test(navigator.language||"ar")?"ar":"en"}catch(e){}
-const R=210;
+const R=200;
+const split=t=>{const w=t.split(" ");if(t.length<=11||w.length<2)return[t];const m=Math.ceil(w.length/2);return[w.slice(0,m).join(" "),w.slice(m).join(" ")]};
 function draw(){
   const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
   ["title","hint","h2","lead","by"].forEach(k=>$(k).textContent=t[k]);
@@ -98,9 +99,10 @@ function draw(){
   sky.setAttribute("aria-label",t.title);
   let s=`<defs><radialGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
 <circle class="orbit" r="${R}"/><circle class="orbit" r="${R*.5}"/>`;
-  W.forEach((w,i)=>{const a=-Math.PI/2+i*2*Math.PI/W.length,x=Math.round(R*Math.cos(a)),y=Math.round(R*Math.sin(a)),ty=Math.sin(a)>.2?34:-20;
+  W.forEach((w,i)=>{const a=-Math.PI/2+i*2*Math.PI/W.length,x=Math.round(R*Math.cos(a)),y=Math.round(R*Math.sin(a)),ln=split(w[L][0]),down=Math.sin(a)>.2,
+      tx=`<text y="${down?28:-18}"${down?' dominant-baseline="hanging"':''}>`+ln.map((l,j)=>`<tspan x="0" dy="${j?"1.1em":(down?0:-(ln.length-1)*1.1+"em")}">${esc(l)}</tspan>`).join("")+`</text>`;
     s+=`<a class="p" href="${esc(w.u)}" data-i="${i}" style="--to:translate(${x}px,${y}px)"><title>${esc(w[L][0])}</title>
-<circle r="30" fill="transparent"/><circle class="d" r="10"/><text y="${ty}">${esc(w[L][0])}</text></a>`});
+<circle r="34" fill="transparent"/><circle class="d" r="11"/>${tx}</a>`});
   s+=`<g id="core" role="button" tabindex="0" aria-label="${esc(t.hint)}"><circle class="halo" r="70" fill="url(#g)"/><circle r="18" fill="#fff"/></g>`;
   sky.innerHTML=s;
   $("list").innerHTML=W.map((w,i)=>`<li><a href="${esc(w.u)}" data-i="${i}"><span class="dot"></span><span><b>${esc(w[L][0])}</b><span class="t">${esc(w[L][1])}</span>${w[L][2]?`<em>${esc(w[L][2])}</em>`:""}</span><span class="go" aria-hidden="true">‹</span></a></li>`).join("")
