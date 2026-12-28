@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>النقطة · Hamza's worlds</title>
+<meta name="description" content="نقطة واحدة تفتح سبعة عوالم. A single point that opens seven worlds: interactive sites in Arabic and English.">
+<meta property="og:title" content="النقطة · Hamza's worlds">
+<meta property="og:description" content="نقطة واحدة تفتح سبعة عوالم · One point that opens seven worlds">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f5f3ee;--mute:#9b998f;--line:#26262b;--acc:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+#stage{position:relative;min-height:100svh;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px 72px}
+#sky{width:min(96vw,620px);height:auto;display:block;overflow:visible}
+.orbit{fill:none;stroke:var(--line);stroke-dasharray:2 7;opacity:0;transition:opacity .8s}
+.open .orbit{opacity:1}
+.p{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s;transform:translate(0,0) scale(.2);opacity:0}
+.open .p{opacity:1;transform:var(--to) scale(1)}
+.p circle.d{fill:var(--ink)}
+.p:hover circle.d,.p:focus-visible circle.d{fill:var(--acc)}
+.p text{fill:var(--ink);font:600 17px "IBM Plex Sans Arabic",sans-serif;text-anchor:middle}
+#core{cursor:pointer}
+#core .halo{animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.45}}
+#hint{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));inset-inline:0;text-align:center;color:var(--mute);font-size:15px;transition:opacity .6s}
+.open #hint{opacity:0}
+#lang{position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-start:14px;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:15px}
+h1{position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-end:16px;margin:0;font:700 clamp(22px,5vw,30px)/44px "Reem Kufi",serif;opacity:0;transition:opacity .8s}
+.open h1{opacity:1}
+#zoom{position:fixed;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--ink);pointer-events:none;transform:scale(0);z-index:5}
+#zoom.go{transition:transform .75s cubic-bezier(.7,0,.8,.2);transform:scale(140)}
+section{padding:40px max(5vw,16px) 56px;border-top:1px solid var(--line)}
+.wrap{max-width:900px;margin-inline:auto}
+h2{font:700 clamp(24px,4vw,32px)/1.15 "Reem Kufi",serif;margin:0 0 8px}
+.lead{color:var(--mute);margin:0 0 20px}
+ol{list-style:none;margin:0;padding:0}
+li a{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px 16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+li .dot{width:12px;height:12px;border-radius:50%;background:var(--ink);margin-top:9px;box-shadow:0 0 14px var(--ink)}
+li b{font:700 20px/1.35 "Reem Kufi",serif}
+li span.t{display:block;color:var(--mute);font-size:16px}
+li em{font-style:normal;display:block;color:var(--acc);font-size:14px;margin-top:4px}
+li .go{align-self:center;color:var(--mute);font-size:22px}
+li a:hover b{color:var(--acc)}
+li.soon a{pointer-events:none}
+li.soon .dot{background:transparent;border:2px solid var(--mute);box-shadow:none}
+footer{padding:24px max(5vw,16px) max(32px,env(safe-area-inset-bottom));color:var(--mute);font-size:15px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+[dir=ltr] li .go{transform:scaleX(-1)}
+@media (prefers-reduced-motion:reduce){.p,.orbit,#hint,h1{transition:none}#core .halo{animation:none}#zoom{display:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <button id="lang" type="button" aria-label="English">EN</button>
+  <h1 id="title">النقطة</h1>
+  <svg id="sky" viewBox="-310 -300 620 600" role="group" aria-label="النقطة"></svg>
+  <p id="hint">المس النقطة</p>
+</div>
+<div id="zoom"></div>
+<section><div class="wrap">
+  <h2 id="h2">العوالم</h2>
+  <p class="lead" id="lead">كل نقطة موقع حيّ مستقل. افتح أيًّا منها وجرّبه.</p>
+  <ol id="list"></ol>
+</div></section>
+<footer><span id="by">حمزة</span><a href="https://github.com/hamzayssbaa-art">github.com/hamzayssbaa-art</a></footer>
+<script>
+{
+const W=[
+{u:"https://hamzayssbaa-art.github.io/Nuqta/",ar:["النقطة والواحد","رحلة تبدأ من نقطة بيضاء، تدخل الذرة ثم تخرج إلى النور، مع عوالم وقصص ومقالات."],en:["The Point and the One","A journey from a white point into the atom and out to light, with worlds, stories and essays."]},
+{u:"https://hamzayssbaa-art.github.io/anime-nuqta/",ar:["نقطة الأنمي","لوح تكبير لا ينتهي، كل دائرة فيه تفتح عالم أنمي حقيقي.","موقع معجبين غير رسمي."],en:["Anime Point","An endless zoom board where each circle opens a real anime world.","Unofficial fan site."]},
+{u:"https://hamzayssbaa-art.github.io/mizan/",ar:["الميزان","تصوّر تفاعلي لمجتمع يستلهم العدل، من الاتحاد إلى الحي، مع حديقة ومدينة متحركة."],en:["Al-Mizan","An interactive picture of a community inspired by justice, from the union down to the neighbourhood."]},
+{u:"https://hamzayssbaa-art.github.io/infant-universe/",ar:["الكون الطفل","قصة تفاعلية تقارن تاريخ الكون بأشهر الحمل التسعة، باختيارات ونهايات وملاحظات علمية."],en:["The Infant Universe","An interactive story that tells the universe's history as a nine-month pregnancy, with choices, endings and science notes."]},
+{u:"https://hamzayssbaa-art.github.io/al-iqd/",ar:["العقد","نموذج فكري لنظام مالي تدويري تراه وتختبره.","نموذج للتفكير والنقاش، وليس بنكًا ولا عملة حقيقية."],en:["The Necklace","A thought model of a circular financial system you can see and test.","A model to think with, not a real bank or currency."]},
+{u:"https://hamzayssbaa-art.github.io/Kashf/",ar:["كاشف الكلمة","اكتب كلمة لترى قيمتها في أبجد هوز، وشكلها بلا نقاط، وكل موضع وردت فيه في القرآن."],en:["Kashf","Type an Arabic word to see its abjad value, its undotted form and every place it appears in the Quran."]},
+{u:"https://hamzayssbaa-art.github.io/yomama-pizza/",ar:["يو ماما بيتزا","لعبة مجانية تحضّر فيها البيتزا وتخبزها وتقدّمها خطوة بخطوة."],en:["Yo Mama Pizza","A free game where you make, bake and serve a pizza step by step."]}
+];
+const SOON={ar:["الحروف المقطعة بالعدّ والاختبار","دراسة حاسوبية لفواتح 29 سورة، كل نتيجة فيها مقارنة بنصوص ضابطة.","قريبًا"],en:["The Muqatta'at letters, counted and tested","A computational study of the opening letters of 29 surahs, each result checked against control texts.","Coming soon"]};
+const T={ar:{title:"النقطة",hint:"المس النقطة",h2:"العوالم",lead:"كل نقطة موقع حيّ مستقل. افتح أيًّا منها وجرّبه.",by:"حمزة",btn:"EN",btnL:"English"},
+en:{title:"The Point",hint:"Touch the point",h2:"The worlds",lead:"Each point is a live site of its own. Open any of them and try it.",by:"Hamza",btn:"عربي",btnL:"العربية"}};
+const $=id=>document.getElementById(id),stage=$("stage"),sky=$("sky");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let L="ar";try{const q=new URLSearchParams(location.search).get("lang"),m=localStorage.getItem("hub-lang");L=(q==="en"||q==="ar")?q:(m==="en"||m==="ar")?m:/^ar/i.test(navigator.language||"ar")?"ar":"en"}catch(e){}
+const R=210;
+function draw(){
+  const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
+  ["title","hint","h2","lead","by"].forEach(k=>$(k).textContent=t[k]);
+  $("lang").textContent=t.btn;$("lang").setAttribute("aria-label",t.btnL);
+  sky.setAttribute("aria-label",t.title);
+  let s=`<defs><radialGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<circle class="orbit" r="${R}"/><circle class="orbit" r="${R*.5}"/>`;
+  W.forEach((w,i)=>{const a=-Math.PI/2+i*2*Math.PI/W.length,x=Math.round(R*Math.cos(a)),y=Math.round(R*Math.sin(a)),ty=Math.sin(a)>.2?34:-20;
+    s+=`<a class="p" href="${esc(w.u)}" data-i="${i}" style="--to:translate(${x}px,${y}px)"><title>${esc(w[L][0])}</title>
+<circle r="30" fill="transparent"/><circle class="d" r="10"/><text y="${ty}">${esc(w[L][0])}</text></a>`});
+  s+=`<g id="core" role="button" tabindex="0" aria-label="${esc(t.hint)}"><circle class="halo" r="70" fill="url(#g)"/><circle r="18" fill="#fff"/></g>`;
+  sky.innerHTML=s;
+  $("list").innerHTML=W.map((w,i)=>`<li><a href="${esc(w.u)}" data-i="${i}"><span class="dot"></span><span><b>${esc(w[L][0])}</b><span class="t">${esc(w[L][1])}</span>${w[L][2]?`<em>${esc(w[L][2])}</em>`:""}</span><span class="go" aria-hidden="true">‹</span></a></li>`).join("")
+   +`<li class="soon"><a aria-disabled="true"><span class="dot"></span><span><b>${esc(SOON[L][0])}</b><span class="t">${esc(SOON[L][1])}</span><em>${esc(SOON[L][2])}</em></span><span></span></a></li>`;
+  const core=$("core"),open=()=>stage.classList.add("open");
+  core.addEventListener("click",open);core.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+}
+draw();
+$("lang").addEventListener("click",()=>{L=L==="ar"?"en":"ar";try{localStorage.setItem("hub-lang",L)}catch(e){}const o=stage.classList.contains("open");draw();if(o)stage.classList.add("open")});
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a[data-i]");if(!a||still||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();const r=(a.querySelector(".d,.dot")||a).getBoundingClientRect(),z=$("zoom");
+  z.style.left=(r.left+r.width/2)+"px";z.style.top=(r.top+r.height/2)+"px";z.classList.remove("go");void z.offsetWidth;z.classList.add("go");
+  setTimeout(()=>{location.href=a.href},700);
+});
+addEventListener("pageshow",()=>$("zoom").classList.remove("go"));
+if(location.hash==="#open")stage.classList.add("open");
+}
+</script>
+</body>
+</html>
