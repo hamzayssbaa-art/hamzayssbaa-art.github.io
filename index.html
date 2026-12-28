@@ -20,7 +20,7 @@ a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 #stage{position:relative;min-height:100svh;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px 72px}
-#sky{width:min(96vw,620px);height:auto;display:block;overflow:visible}
+#sky{width:100%;max-width:620px;height:auto;display:block;overflow:visible}
 .orbit{fill:none;stroke:var(--line);stroke-dasharray:2 7;opacity:0;transition:opacity .8s}
 .open .orbit{opacity:1}
 .p{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s;transform:translate(0,0) scale(.2);opacity:0}
@@ -54,6 +54,7 @@ li.soon a{pointer-events:none}
 li.soon .dot{background:transparent;border:2px solid var(--mute);box-shadow:none}
 footer{padding:24px max(5vw,16px) max(32px,env(safe-area-inset-bottom));color:var(--mute);font-size:15px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 [dir=ltr] li .go{transform:scaleX(-1)}
+@media(max-width:460px){.p text{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.p,.orbit,#hint,h1{transition:none}#core .halo{animation:none}#zoom{display:none}}
 </style>
 </head>
@@ -105,7 +106,7 @@ function draw(){
   $("list").innerHTML=W.map((w,i)=>`<li><a href="${esc(w.u)}" data-i="${i}"><span class="dot"></span><span><b>${esc(w[L][0])}</b><span class="t">${esc(w[L][1])}</span>${w[L][2]?`<em>${esc(w[L][2])}</em>`:""}</span><span class="go" aria-hidden="true">‹</span></a></li>`).join("")
    +`<li class="soon"><a aria-disabled="true"><span class="dot"></span><span><b>${esc(SOON[L][0])}</b><span class="t">${esc(SOON[L][1])}</span><em>${esc(SOON[L][2])}</em></span><span></span></a></li>`;
   const core=$("core"),open=()=>stage.classList.add("open");
-  core.addEventListener("click",open);core.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+  core.addEventListener("click",e=>{open();if(e.detail)core.blur()});core.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
 }
 draw();
 $("lang").addEventListener("click",()=>{L=L==="ar"?"en":"ar";try{localStorage.setItem("hub-lang",L)}catch(e){}const o=stage.classList.contains("open");draw();if(o)stage.classList.add("open")});
