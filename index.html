@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>النقطة · Hamza's worlds</title>
-<meta name="description" content="نقطة واحدة تفتح سبعة عوالم. A single point that opens seven worlds: interactive sites in Arabic and English.">
+<meta name="description" content="نقطة واحدة تفتح كل عوالمي. A single point that opens all my worlds: interactive sites in Arabic and English.">
 <meta property="og:title" content="النقطة · Hamza's worlds">
-<meta property="og:description" content="نقطة واحدة تفتح سبعة عوالم · One point that opens seven worlds">
+<meta property="og:description" content="نقطة واحدة تفتح كل عوالمي · One point that opens all my worlds">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,7 +54,7 @@ li.soon a{pointer-events:none}
 li.soon .dot{background:transparent;border:2px solid var(--mute);box-shadow:none}
 footer{padding:24px max(5vw,16px) max(32px,env(safe-area-inset-bottom));color:var(--mute);font-size:15px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 [dir=ltr] li .go{transform:scaleX(-1)}
-@media(max-width:460px){.p text{font-size:27px}}
+@media(max-width:460px){.p text{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.p,.orbit,#hint,h1{transition:none}#core .halo{animation:none}#zoom{display:none}}
 </style>
 </head>
@@ -62,7 +62,7 @@ footer{padding:24px max(5vw,16px) max(32px,env(safe-area-inset-bottom));color:va
 <div id="stage">
   <button id="lang" type="button" aria-label="English">EN</button>
   <h1 id="title">النقطة</h1>
-  <svg id="sky" viewBox="-280 -285 560 570" role="group" aria-label="النقطة"></svg>
+  <svg id="sky" viewBox="-280 -300 560 600" role="group" aria-label="النقطة"></svg>
   <p id="hint">المس النقطة</p>
 </div>
 <div id="zoom"></div>
@@ -81,9 +81,10 @@ const W=[
 {u:"https://hamzayssbaa-art.github.io/infant-universe/",ar:["الكون الطفل","قصة تفاعلية تقارن تاريخ الكون بأشهر الحمل التسعة، باختيارات ونهايات وملاحظات علمية."],en:["The Infant Universe","An interactive story that tells the universe's history as a nine-month pregnancy, with choices, endings and science notes."]},
 {u:"https://hamzayssbaa-art.github.io/al-iqd/",ar:["العقد","نموذج فكري لنظام مالي تدويري تراه وتختبره.","نموذج للتفكير والنقاش، وليس بنكًا ولا عملة حقيقية."],en:["The Necklace","A thought model of a circular financial system you can see and test.","A model to think with, not a real bank or currency."]},
 {u:"https://hamzayssbaa-art.github.io/Kashf/",ar:["كاشف الكلمة","اكتب كلمة لترى قيمتها في أبجد هوز، وشكلها بلا نقاط، وكل موضع وردت فيه في القرآن."],en:["Kashf","Type an Arabic word to see its abjad value, its undotted form and every place it appears in the Quran."]},
-{u:"https://hamzayssbaa-art.github.io/yomama-pizza/",ar:["يو ماما بيتزا","لعبة مجانية تحضّر فيها البيتزا وتخبزها وتقدّمها خطوة بخطوة."],en:["Yo Mama Pizza","A free game where you make, bake and serve a pizza step by step."]}
+{u:"https://hamzayssbaa-art.github.io/yomama-pizza/",ar:["يو ماما بيتزا","لعبة مجانية تحضّر فيها البيتزا وتخبزها وتقدّمها خطوة بخطوة."],en:["Yo Mama Pizza","A free game where you make, bake and serve a pizza step by step."]},{u:"https://hamzayssbaa-art.github.io/peace-fleet/",ar:["أسطول السلام","عالم خيالي من سبع جزر حول بحر داخلي، تستكشف كل جزيرة ثم تبني سفينة خشبية مشتركة وتبحر بها."],en:["Peace Fleet","An imagined world of seven islands around an inner sea: explore each island, then build and sail a shared wooden ship."]},
+{u:"https://claude.ai/artifact/MVfHdS3xbbY1ZrcaJ9BGD5",s:{ar:"الحروف المقطعة",en:"Muqatta'at"},ar:["الحروف المقطعة بالعدّ والاختبار","دراسة حاسوبية لفواتح 29 سورة، كل نتيجة فيها مقارنة بنصوص ضابطة.","تُفتح على Claude حتى يجهز موقعها على GitHub."],en:["The Muqatta'at letters, counted and tested","A computational study of the opening letters of 29 surahs, each result checked against control texts.","Opens on Claude until its own site is ready."]}
 ];
-const SOON={ar:["الحروف المقطعة بالعدّ والاختبار","دراسة حاسوبية لفواتح 29 سورة، كل نتيجة فيها مقارنة بنصوص ضابطة.","قريبًا"],en:["The Muqatta'at letters, counted and tested","A computational study of the opening letters of 29 surahs, each result checked against control texts.","Coming soon"]};
+const SOON=null;
 const T={ar:{title:"النقطة",hint:"المس النقطة",h2:"العوالم",lead:"كل نقطة موقع حيّ مستقل. افتح أيًّا منها وجرّبه.",by:"حمزة",btn:"EN",btnL:"English"},
 en:{title:"The Point",hint:"Touch the point",h2:"The worlds",lead:"Each point is a live site of its own. Open any of them and try it.",by:"Hamza",btn:"عربي",btnL:"العربية"}};
 const $=id=>document.getElementById(id),stage=$("stage"),sky=$("sky");
@@ -91,7 +92,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let L="ar";try{const q=new URLSearchParams(location.search).get("lang"),m=localStorage.getItem("hub-lang");L=(q==="en"||q==="ar")?q:(m==="en"||m==="ar")?m:/^ar/i.test(navigator.language||"ar")?"ar":"en"}catch(e){}
 const R=200;
-const split=t=>{const w=t.split(" ");if(t.length<=11||w.length<2)return[t];const m=Math.ceil(w.length/2);return[w.slice(0,m).join(" "),w.slice(m).join(" ")]};
+const split=t=>{const w=t.split(" ");if(t.length<=9||w.length<2)return[t];const m=Math.ceil(w.length/2);return[w.slice(0,m).join(" "),w.slice(m).join(" ")]};
 function draw(){
   const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
   ["title","hint","h2","lead","by"].forEach(k=>$(k).textContent=t[k]);
@@ -99,14 +100,14 @@ function draw(){
   sky.setAttribute("aria-label",t.title);
   let s=`<defs><radialGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
 <circle class="orbit" r="${R}"/><circle class="orbit" r="${R*.5}"/>`;
-  W.forEach((w,i)=>{const a=-Math.PI/2+i*2*Math.PI/W.length,x=Math.round(R*Math.cos(a)),y=Math.round(R*Math.sin(a)),ln=split(w[L][0]),down=Math.sin(a)>.2,
+  W.forEach((w,i)=>{const a=-Math.PI/2+i*2*Math.PI/W.length,x=Math.round(R*Math.cos(a)),y=Math.round(R*Math.sin(a)),ln=split(w.s?w.s[L]:w[L][0]),down=Math.sin(a)>.2,
       tx=`<text y="${down?28:-18}"${down?' dominant-baseline="hanging"':''}>`+ln.map((l,j)=>`<tspan x="0" dy="${j?"1.1em":(down?0:-(ln.length-1)*1.1+"em")}">${esc(l)}</tspan>`).join("")+`</text>`;
     s+=`<a class="p" href="${esc(w.u)}" data-i="${i}" style="--to:translate(${x}px,${y}px)"><title>${esc(w[L][0])}</title>
 <circle r="34" fill="transparent"/><circle class="d" r="11"/>${tx}</a>`});
   s+=`<g id="core" role="button" tabindex="0" aria-label="${esc(t.hint)}"><circle class="halo" r="70" fill="url(#g)"/><circle r="18" fill="#fff"/></g>`;
   sky.innerHTML=s;
   $("list").innerHTML=W.map((w,i)=>`<li><a href="${esc(w.u)}" data-i="${i}"><span class="dot"></span><span><b>${esc(w[L][0])}</b><span class="t">${esc(w[L][1])}</span>${w[L][2]?`<em>${esc(w[L][2])}</em>`:""}</span><span class="go" aria-hidden="true">‹</span></a></li>`).join("")
-   +`<li class="soon"><a aria-disabled="true"><span class="dot"></span><span><b>${esc(SOON[L][0])}</b><span class="t">${esc(SOON[L][1])}</span><em>${esc(SOON[L][2])}</em></span><span></span></a></li>`;
+   +(SOON?`<li class="soon"><a aria-disabled="true"><span class="dot"></span><span><b>${esc(SOON[L][0])}</b><span class="t">${esc(SOON[L][1])}</span><em>${esc(SOON[L][2])}</em></span><span></span></a></li>`:"");
   const core=$("core"),open=()=>stage.classList.add("open");
   core.addEventListener("click",e=>{open();if(e.detail)core.blur()});core.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
 }
